@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071a16">
+  <title>Little Kerala — Multiplayer</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.179.1/build/three.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <div id="loading" class="screen">
+    <div class="brand">LITTLE <span>KERALA</span></div>
+    <p>Loading the world…</p>
+  </div>
+
+  <div id="login" class="screen hidden">
+    <div class="login-card">
+      <div class="logo">🌴</div>
+      <h1>Little Kerala</h1>
+      <p class="muted">A small multiplayer world inspired by Kerala.</p>
+      <label>Player name <input id="guestName" maxlength="24" placeholder="Explorer"></label>
+      <label>Home district
+        <select id="guestDistrict"></select>
+      </label>
+      <button id="playGuest" class="primary">Play as Guest</button>
+      <div id="googleArea" class="google-area hidden">
+        <div class="or">or</div>
+        <button id="googleButton">Sign in with Google</button>
+      </div>
+      <p class="tiny">Prototype server • up to 80 players per world</p>
+    </div>
+  </div>
+
+  <main id="game" class="hidden">
+    <div id="hud">
+      <div class="topbar">
+        <div class="pill"><b>🌴 LITTLE KERALA</b></div>
+        <div class="pill">📍 <span id="districtLabel">—</span></div>
+        <div class="pill">⭐ <span id="scoreLabel">0</span></div>
+        <div class="pill">👥 <span id="onlineLabel">1</span></div>
+        <button class="iconbtn" id="menuBtn">☰</button>
+      </div>
+
+      <div id="toast" aria-live="polite"></div>
+
+      <div id="help" class="panel">
+        <b>WASD / arrows</b> move · <b>E</b> ride/exit · <b>F</b> fish · <b>G</b> kick · <b>T</b> chaya
+      </div>
+
+      <div id="crosshair">+</div>
+
+      <div id="touchControls" class="touch hidden">
+        <div class="pad">
+          <button data-key="w">▲</button>
+          <div><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div>
+        </div>
+        <div class="touch-actions">
+          <button data-action="ride">E</button>
+          <button data-action="fish">🎣</button>
+          <button data-action="kick">⚽</button>
+          <button data-action="tea">☕</button>
+        </div>
+      </div>
+    </div>
+
+    <aside id="drawer" class="drawer hidden">
+      <div class="drawer-head"><h2>Little Kerala</h2><button id="closeMenu">×</button></div>
+      <button data-panel="map">🗺️ Districts</button>
+      <button data-panel="players">👥 Players</button>
+      <button data-panel="leaderboard">🏆 Leaderboard</button>
+      <button data-panel="profile">👤 My profile</button>
+      <button data-panel="settings">⚙️ Settings</button>
+      <button data-panel="feedback">💬 Feedback</button>
+    </aside>
+
+    <section id="panelModal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-head"><h2 id="modalTitle">—</h2><button id="modalClose">×</button></div>
+        <div id="modalBody"></div>
+      </div>
+    </section>
+
+    <section id="chatBox" class="chat">
+      <div id="chatMessages"></div>
+      <form id="chatForm"><input id="chatInput" maxlength="240" autocomplete="off" placeholder="Nearby chat…"><button>Send</button></form>
+    </section>
+
+    <div id="inviteModal" class="modal hidden">
+      <div class="modal-card small">
+        <h2>Invitation</h2>
+        <p id="inviteText"></p>
+        <div class="row"><button id="acceptInvite" class="primary">Accept</button><button id="declineInvite">Decline</button></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/game.js"></script>
+</body>
+</html>
